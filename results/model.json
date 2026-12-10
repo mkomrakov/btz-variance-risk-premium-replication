@@ -1,0 +1,46 @@
+{
+  "model": "three_month_vrp_ols",
+  "predictor_units": "monthly percent squared",
+  "forecast_units": "annualized percentage points of excess return",
+  "horizon_months": 3,
+  "full_sample_fit": {
+    "first_forecast_origin": "1990-01",
+    "last_forecast_origin": "2007-09",
+    "last_return_month": "2007-12",
+    "observations": 213,
+    "coefficients": {
+      "intercept": -2.231065917856773,
+      "vrp": 0.4748734117062833
+    },
+    "adjusted_r2": 0.06895952220805801
+  },
+  "holdout_evaluation": {
+    "training_first_forecast_origin": "1990-01",
+    "training_last_forecast_origin": "2003-09",
+    "training_last_return_month": "2003-12",
+    "training_observations": 165,
+    "training_coefficients": {
+      "intercept": -5.197892432217898,
+      "vrp": 0.547602921731369
+    },
+    "first_forecast_origin": "2003-12",
+    "last_forecast_origin": "2007-09",
+    "first_return_month": "2004-01",
+    "last_return_month": "2007-12",
+    "observations": 46,
+    "benchmark_forecast": 6.391976715019609,
+    "rmse": 14.852568833854653,
+    "benchmark_rmse": 13.462809531726396,
+    "out_of_sample_r2": -0.21711536336219162
+  },
+  "return_series": "total",
+  "source_sha256": {
+    "feds200711.xls": "c8bb7d1b177783f60341da2ddadb41d2bce25f67050018d66104c1ea37f8456b",
+    "sp500tr.json": "15bc08c9742cfca73a3ae2aefab6ca1bd506e53a3de6c4b15541b6072a3ad5dc",
+    "sp500d.csv": "0daac96275819b617bf0597401bc2e002d6f7abdb7a03e1cf8ed81df53c07392",
+    "fred.csv": "65101549e914e84db14f1bf4e494764951eccca9fcb6753bb2eda0229f90a226",
+    "welch_goyal.xlsx": "8d210b779442a5a9206702060aac67c1de4283186c0f167ebdb4488d149be872",
+    "cay.csv": "cf1255f1b1261c3660203eec942ba949d19ce84cf0f70d35311957abe3af1b79",
+    "french.zip": "f1a8f8fbe751f733e5d4382744cbf0732160a288f10af8aba400867d8fa029ba"
+  }
+}

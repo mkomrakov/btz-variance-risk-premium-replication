@@ -6,6 +6,7 @@ vars:
   DATA_DIR: data/raw
   OUTPUT_DIR: output
   PYTHON: python3
+  TRAIN_THROUGH: '2003-12'
 
 tasks:
   default:
@@ -41,6 +42,21 @@ tasks:
         "$BTZ_PYTHON" -m btz run --data-dir "$BTZ_DATA_DIR"
         --output-dir "$BTZ_OUTPUT_DIR" --format "$BTZ_FORMAT"
         --return-series "$BTZ_RETURNS" --figures
+
+  train:
+    desc: Train the three-month VRP model and evaluate it on later returns
+    deps: [data]
+    env:
+      BTZ_PYTHON: '{{.PYTHON}}'
+      BTZ_DATA_DIR: '{{.DATA_DIR}}'
+      BTZ_OUTPUT_DIR: '{{.OUTPUT_DIR}}'
+      BTZ_RETURNS: '{{.RETURNS}}'
+      BTZ_TRAIN_THROUGH: '{{.TRAIN_THROUGH}}'
+    cmds:
+      - >-
+        "$BTZ_PYTHON" -m btz train --data-dir "$BTZ_DATA_DIR"
+        --output-dir "$BTZ_OUTPUT_DIR" --return-series "$BTZ_RETURNS"
+        --train-through "$BTZ_TRAIN_THROUGH"
 
   test:
     desc: Run the replication tests

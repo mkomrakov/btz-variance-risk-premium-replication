@@ -54,6 +54,11 @@ class Fit:
         return self.coefficients / self.standard_errors
 
 
+def forward_average_returns(monthly_returns: np.ndarray, horizon: int) -> np.ndarray:
+    """Average the next h months for each origin with a complete return window."""
+    return sliding_window_view(monthly_returns[1:], horizon).mean(axis=-1)
+
+
 def fit_predictive(monthly_returns: np.ndarray, predictors: np.ndarray, horizon: int) -> Fit:
     """Regress the mean of returns at t+1 through t+h on predictors at t."""
     monthly_returns = np.asarray(monthly_returns, dtype=float)
@@ -69,7 +74,7 @@ def fit_predictive(monthly_returns: np.ndarray, predictors: np.ndarray, horizon:
         raise ValueError("The horizon leaves too few observations for this model.")
 
     design = np.column_stack((np.ones(size), predictors))
-    target = sliding_window_view(monthly_returns[1:], horizon).mean(axis=-1)
+    target = forward_average_returns(monthly_returns, horizon)
     sample_design = design[:observations]
     beta, _, rank, _ = np.linalg.lstsq(sample_design, target, rcond=None)
     if rank != parameters:

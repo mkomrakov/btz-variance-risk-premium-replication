@@ -34,6 +34,20 @@ python -m btz run --format all --figures
 python -m unittest discover -s tests -v
 ```
 
+## Train the three-month model
+
+Run `task train` to fit the regression, check its forecasts on later returns, and save the model to `output/model.json`.
+
+```sh
+task train
+task train TRAIN_THROUGH=2002-12
+python -m btz predict --model results/model.json --vrp 20
+```
+
+The default evaluation fits the model on returns through December 2003. It tests the forecasts on 46 overlapping three-month windows from January 2004 through December 2007. Each window falls on one side of the cutoff. The benchmark forecast is the mean of the annualized three-month excess returns in the training data.
+
+The model had a root mean squared error (RMSE) of 14.85 annualized percentage points. The benchmark had an RMSE of 13.46, which gives the model an out-of-sample R² of −21.71%. The JSON file records the test results and saves a separate fit on all 213 complete windows. The prediction command uses that full-sample fit and takes VRP in monthly percent squared. [Trained model and evaluation](results/model.json)
+
 ## Results
 
 The two variance series and their difference match Table 1 to the published precision for the mean, standard deviation, skewness, kurtosis, and first-order autocorrelation.
