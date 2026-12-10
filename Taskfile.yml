@@ -1,0 +1,52 @@
+version: '3'
+
+vars:
+  FORMAT: all
+  RETURNS: total
+  DATA_DIR: data/raw
+  OUTPUT_DIR: output
+  PYTHON: python3
+
+tasks:
+  default:
+    cmds:
+      - task: run
+
+  setup:
+    desc: Install the Python dependencies in the active environment
+    env:
+      BTZ_PYTHON: '{{.PYTHON}}'
+    cmds:
+      - '"$BTZ_PYTHON" -m pip install -r requirements.txt'
+
+  data:
+    desc: Download any missing input files
+    env:
+      BTZ_PYTHON: '{{.PYTHON}}'
+      BTZ_DATA_DIR: '{{.DATA_DIR}}'
+    cmds:
+      - '"$BTZ_PYTHON" -m btz fetch --data-dir "$BTZ_DATA_DIR"'
+
+  run:
+    desc: Run the replication with FORMAT and RETURNS options
+    deps: [data]
+    env:
+      BTZ_PYTHON: '{{.PYTHON}}'
+      BTZ_DATA_DIR: '{{.DATA_DIR}}'
+      BTZ_OUTPUT_DIR: '{{.OUTPUT_DIR}}'
+      BTZ_FORMAT: '{{.FORMAT}}'
+      BTZ_RETURNS: '{{.RETURNS}}'
+    cmds:
+      - >-
+        "$BTZ_PYTHON" -m btz run --data-dir "$BTZ_DATA_DIR"
+        --output-dir "$BTZ_OUTPUT_DIR" --format "$BTZ_FORMAT"
+        --return-series "$BTZ_RETURNS" --figures
+
+  test:
+    desc: Run the replication tests
+    deps: [data]
+    env:
+      BTZ_PYTHON: '{{.PYTHON}}'
+      BTZ_DATA_DIR: '{{.DATA_DIR}}'
+    cmds:
+      - '"$BTZ_PYTHON" -m unittest discover -s tests -v'

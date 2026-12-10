@@ -1,0 +1,8 @@
+.DS_Store
+.venv/
+.task/
+__pycache__/
+*.py[cod]
+/data/raw/
+/output/
+/05 Bollerslev Tauchen Zhou 2009.pdf
