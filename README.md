@@ -4,7 +4,22 @@ This project replicates the stock return regressions in Bollerslev, Tauchen, and
 
 ## Run the replication
 
-Install Python 3.11 or later and [Task](https://taskfile.dev/docs/installation). Create a virtual environment before you install the Python packages.
+Install Python 3.11 or later and [Task](https://taskfile.dev/docs/installation).
+
+### With uv
+
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/). Run `uv sync --locked` to install the versions recorded in `uv.lock`.
+
+```sh
+uv sync --locked
+uv run --locked task run
+uv run --locked task train
+uv run --locked task test
+```
+
+### With pip
+
+Create a virtual environment and install the dependencies from `requirements.txt`.
 
 ```sh
 python3 -m venv .venv
