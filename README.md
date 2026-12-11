@@ -2,6 +2,19 @@
 
 This project replicates the stock return regressions in Bollerslev, Tauchen, and Zhou's 2009 paper, *Expected Stock Returns and Variance Risk Premia*. It uses public data from January 1990 through December 2007. It estimates Tables 1–6, plots the variance series and forecast results, and runs two checks from Section 3.2. [Published paper](https://doi.org/10.1093/rfs/hhp008) · [Author's copy](https://public.econ.duke.edu/~boller/Published_Papers/rfs_09.pdf)
 
+## Research notebook
+
+The main result is the notebook [`notebooks/btz_vrp_research.ipynb`](notebooks/btz_vrp_research.ipynb), written in Russian. It walks through the whole study in one place: the equilibrium model and Figure 1, data download and cleaning, Figure 2 and Table 1, the Hodrick (1992) regressions for Tables 2–6 and Figure 3, and the three checks in Section 3.2. Every table is shown next to the published numbers, and the notebook ends with a summary of what matches and what doesn't.
+
+```sh
+uv sync --locked
+uv run --locked jupyter lab notebooks/btz_vrp_research.ipynb
+# or run it top to bottom without opening it
+uv run --locked jupyter nbconvert --to notebook --execute --inplace notebooks/btz_vrp_research.ipynb
+```
+
+The notebook doesn't import `btz`. It caches its inputs in `data/raw/` and downloads any that are missing. It doesn't use FRED: Treasury and corporate bond rates come from the Welch–Goyal workbook and the Federal Reserve H.15 release, and VXO comes from the CBOE archive. If a site blocks the download, run the notebook through a proxy, for example `proxychains4 uv run jupyter nbconvert ...`.
+
 ## Run the replication
 
 Install Python 3.11 or later and [Task](https://taskfile.dev/docs/installation).

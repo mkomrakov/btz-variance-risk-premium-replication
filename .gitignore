@@ -6,3 +6,5 @@ __pycache__/
 /data/raw/
 /output/
 /05 Bollerslev Tauchen Zhou 2009.pdf
+.idea
+tmp/
